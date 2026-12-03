@@ -32,3 +32,15 @@ Solana permanently tombstones a closed program address. To recreate:
   mainnet deployment.
 - 52 config PDAs owned by the program (~0.055 SOL total) remain on-chain; they are only
   closeable by program instructions, which the program did not expose.
+
+# trends-staking (added 2026-12-03)
+
+Program Apg3iM89SgyNmaS9KCbAaqi2Jn7PpDSNMNoEiCz7oAtD = "trends-staking" (InitializePool /
+Stake / Unstake / reward withdrawal wallets; ELF path programs\trends-staking\src\lib.rs,
+built in CI). Deployed 2026-10-01, test activity only through 2026-10-03, then abandoned.
+Verified before close: all 27 program PDAs control ZERO token balances, nothing stranded.
+Closed 2026-12-03 to reclaim 2.1762 SOL ProgramData rent (4Y9131NsNdoJhwRSKuQAbBoP6hjeLcfNiLy7PN23Vukc)
+to fT3RjDr9xQmQHzMTejb4k9wZnFHwDzf8ydig8jBGJzi. Upgrade authority was ~/.config/solana/id.json
+(J4oR5bAtfenByPoCLCZr3znWYEnkhqRAKQQv1cVMZPV8). Exact mainnet ELF:
+trends-staking-Apg3iM89-mainnet.so (428,201 bytes). Closed ids are tombstoned forever;
+recreate = new keypair + new declare_id + redeploy.
